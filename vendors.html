@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendors List</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .best { background-color: #d1ffd1; } /* highlight cheapest vendor */
+        a.button { text-decoration: none; padding: 5px 10px; background: #007BFF; color: white; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Vendor Comparison</h1>
+    <table>
+        <tr>
+            <th>Vendor</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>GST (%)</th>
+            <th>Charges</th>
+            <th>Total</th>
+            <th>Specifications</th>
+            <th>Contact</th>
+            <th>Actions</th>
+        </tr>
+        {% for v in vendors %}
+        <tr {% if v.id == best.id %}class="best"{% endif %}>
+            <td>{{ v.vendor_name }}</td>
+            <td>{{ v.item }}</td>
+            <td>{{ v.category }}</td>
+            <td>{{ v.price }}</td>
+            <td>{{ v.gst_percent }}</td>
+            <td>{{ v.additional_charges }}</td>
+            <td>{{ v.total }}</td>
+            <td>{{ v.specifications }}</td>
+            <td>{{ v.contact }}</td>
+            <td>
+                <a class="button" href="/vendor/{{ v.id }}">View Details</a>
+                <a class="button" href="/download/{{ v.id }}">Download Report</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/add_vendor"><button>Add Your Vendor</button></a>
+</body>
+</html>
